@@ -1,0 +1,45 @@
+name: Local checks
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      EXPO_NO_DOTENV: "1"
+      EXPO_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: |
+          uv sync --locked --all-packages
+          corepack pnpm install --frozen-lockfile --ignore-scripts
+      - name: Python checks
+        run: |
+          uv run --locked --all-packages ruff check .
+          uv run --locked --all-packages ruff format --check .
+          uv run --locked --all-packages pytest -q
+      - name: Client checks
+        run: |
+          corepack pnpm --filter @jlpt/client lint
+          corepack pnpm --filter @jlpt/client format:check
+          corepack pnpm --filter @jlpt/client typecheck
+          corepack pnpm --filter @jlpt/client build
+          corepack pnpm --filter @jlpt/client test

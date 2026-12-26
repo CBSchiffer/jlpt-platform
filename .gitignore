@@ -1,1 +1,46 @@
+# Local configuration and credentials
 .env
+.env.*
+!.env.example
+.snowflake/
+connections.toml
+database/bootstrap/*.local.sql
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.der
+*.crt
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage*
+*.egg-info/
+
+# Node, Expo and generated files
+node_modules/
+.pnpm-store/
+.expo/
+dist/
+build/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log
+
+# Editor settings and local evidence
+.idea/
+.vscode/
+.cursor/
+.DS_Store
+Thumbs.db
+tests/performance/results/
+tests/performance/raw/
+**/evidence/raw/

@@ -1,0 +1,7 @@
+-- Stage A only. Compare privately to the owner's expected DEV account.
+-- Do not save raw CLI output in the repository.
+SELECT CURRENT_ORGANIZATION_NAME(), CURRENT_ACCOUNT_NAME(), CURRENT_ACCOUNT(),
+       CURRENT_REGION(), CURRENT_ROLE(), CURRENT_DATABASE(), CURRENT_SCHEMA(),
+       CURRENT_WAREHOUSE();
+
+SHOW PARAMETERS LIKE 'CORTEX_ENABLED_CROSS_REGION' IN ACCOUNT;

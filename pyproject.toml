@@ -1,0 +1,26 @@
+[tool.uv]
+required-version = "==0.14.0"
+
+[tool.uv.workspace]
+members = ["apps/api"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2,<3",
+    "pytest>=9.2,<10",
+    "ruff>=0.17.8,<0.18",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["apps/api/tests", "tests"]
+addopts = "--strict-markers --strict-config -ra"
+markers = ["live: requires explicit DEV opt-in and a configured Snowflake connection"]
+
+[tool.ruff]
+src = ["apps/api/src"]
+extend-exclude = ["node_modules"]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

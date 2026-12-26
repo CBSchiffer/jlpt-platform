@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "JLPT Platform",
+    "slug": "jlpt-platform",
+    "platforms": ["web"],
+    "web": { "bundler": "metro" }
+  }
+}
